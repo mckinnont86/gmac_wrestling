@@ -140,6 +140,12 @@ function videoId(url) {
 }
 const cleanUrl = u => u.replace(/[?&]si=[^&]*$/, '').replace(/[?&]share=copy$/, '');
 const q = s => "'" + String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/</g, '\\x3c').replace(/[\r\n\u2028\u2029]+/g, ' ').trim() + "'";
+// "December 1" -> "Dec 1" (only when a day number follows, so words like "March" in a name stay)
+const MONTHS = { january: 'Jan', february: 'Feb', march: 'Mar', april: 'Apr', june: 'Jun', july: 'Jul',
+  august: 'Aug', september: 'Sep', sept: 'Sep', october: 'Oct', november: 'Nov', december: 'Dec' };
+const shortMonths = s => String(s || '').replace(
+  /\b(january|february|march|april|june|july|august|september|sept|october|november|december)\.?(?=\s*\d)/gi,
+  m => { const k = MONTHS[m.replace('.', '').toLowerCase()]; return m === m.toUpperCase() ? k.toUpperCase() : k; });
 const tidy = s => String(s || '').replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/\s+/g, ' ').trim();
 
 // "Match 3 https://vimeo.com/123 Semis" -> {title, url, note}
@@ -328,8 +334,8 @@ function apply(eventPath) {
     const id = videoId(v.url);
     if (ids.has(id)) throw new Error('This video is already on the site (' + (ids.get(id) || '').replace(/^ › /, '') + '): ' + v.url);
     ids.set(id, 'this form');
-    const title = v.title || 'Match ' + (startNum + k);
-    return { title, note: v.note, url: cleanUrl(v.url) };
+    const title = shortMonths(v.title) || 'Match ' + (startNum + k);
+    return { title, note: shortMonths(v.note), url: cleanUrl(v.url) };
   });
   const fmt = v => '{ title: ' + q(v.title) + (v.note ? ', note: ' + q(v.note) : '') + ', url: ' + q(v.url) + ' },';
 
@@ -337,7 +343,7 @@ function apply(eventPath) {
     const where = F['Which tab and group?'];
     const t = events.find(e => e.label === where);
     if (!t) throw new Error('Unknown place "' + where + '". Pick one from the list.');
-    const name = tidy(F['Event name']), date = tidy(F['Date']);
+    const name = shortMonths(tidy(F['Event name'])), date = shortMonths(tidy(F['Date']));
     if (!name) throw new Error('Event name is empty.');
     if (t.node.items.some(e => plain(e).title === name && (plain(e).date || '') === date)) throw new Error('That event already exists: ' + name + ' (' + date + ').');
     const items = videoItems(parseVideoLines(F['Videos (optional)']), 1);
