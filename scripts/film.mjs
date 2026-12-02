@@ -146,6 +146,20 @@ const MONTHS = { january: 'Jan', february: 'Feb', march: 'Mar', april: 'Apr', ju
 const shortMonths = s => String(s || '').replace(
   /\b(january|february|march|april|june|july|august|september|sept|october|november|december)\.?(?=\s*\d)/gi,
   m => { const k = MONTHS[m.replace('.', '').toLowerCase()]; return m === m.toUpperCase() ? k.toUpperCase() : k; });
+// Issue title box -> { title, date }. "Lee summit west - dec 1, 2026" -> { title: 'Lee Summit West', date: 'Dec 1, 2026' }.
+// Returns null for the form's default title ("Add video") or an empty title.
+const SMALL = new Set(['vs', 'vs.', 'and', 'of', 'the', 'at', 'in', 'on', 'a']);
+function fromIssueTitle(raw) {
+  let t = tidy(raw);
+  if (!t || /^add video$/i.test(t)) return null;
+  t = t.split(' ').map((w, i) => (w === w.toLowerCase() && !(i && SMALL.has(w))) ? w.charAt(0).toUpperCase() + w.slice(1) : w).join(' ');
+  t = shortMonths(t);
+  const m = t.match(/^(.*\S)\s+[-\u2013\u2014]\s+((jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(?:\s*[-\u2013]\s*\d{1,2})?,?\s+\d{4})$/i);
+  if (!m) return { title: t, date: '' };
+  const mon = MONTHS[m[3].toLowerCase()] || (m[3].charAt(0).toUpperCase() + m[3].slice(1, 3).toLowerCase());
+  const date = m[2].replace(/^[a-z]+\.?/i, mon).replace(/\s*[-\u2013]\s*/, '\u2013').replace(/(\d)\s+(\d{4})$/, '$1, $2').replace(/,\s*/, ', ');
+  return { title: m[1], date };
+}
 const tidy = s => String(s || '').replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/\s+/g, ' ').trim();
 
 // "Match 3 https://vimeo.com/123 Semis" -> {title, url, note}
@@ -254,7 +268,8 @@ ${vids.map(v => '        - ' + yamlStr(v.label)).join('\n')}
       label: Videos
       description: |
         One video per line: the title, then the Vimeo or YouTube link, then an optional note.
-        Leave the title off and it's numbered for you (Match 1, Match 2...).
+        Leave the title off and it uses the title box at the top (e.g. "Lee Summit West - Dec 1, 2026"),
+        or numbers them (Match 1, Match 2...) if that box still says "Add video".
       placeholder: |
         Match 1 https://vimeo.com/123456789
         Match 2 https://vimeo.com/123456790 Semis
@@ -337,7 +352,7 @@ function apply(eventPath) {
     const title = shortMonths(v.title) || 'Match ' + (startNum + k);
     return { title, note: shortMonths(v.note), url: cleanUrl(v.url) };
   });
-  const fmt = v => '{ title: ' + q(v.title) + (v.note ? ', note: ' + q(v.note) : '') + ', url: ' + q(v.url) + ' },';
+  const fmt = v => '{ title: ' + q(v.title) + (v.date ? ', date: ' + q(v.date) : '') + (v.note ? ', note: ' + q(v.note) : '') + ', url: ' + q(v.url) + ' },';
 
   if (labels.includes('add-event')) {
     const where = F['Which tab and group?'];
@@ -357,7 +372,15 @@ function apply(eventPath) {
     if (!t) throw new Error('Unknown place "' + where + '". Pick one from the list.');
     const lines = parseVideoLines(F['Videos']);
     if (!lines.length) throw new Error('No videos found. Put one per line: title, then the link.');
+    const untitled = lines.map(v => !shortMonths(v.title));
     const items = videoItems(lines, t.node.items.length + 1);
+    // No title on the video line? Use the issue's title box (e.g. "Lee Summit West - Dec 1, 2026").
+    const it = fromIssueTitle(issue.title);
+    if (it && !t.numbered) {
+      const n = untitled.filter(Boolean).length;
+      let k = 0;
+      items.forEach((v, i) => { if (untitled[i]) { k++; v.title = n > 1 ? it.title + ' \u2014 Match ' + k : it.title; if (it.date) v.date = it.date; } });
+    }
     if (t.numbered) items.forEach((v, k) => { v.title = t.info.numbered.prefix + ' ' + (t.node.items.length + 1 + k); v.note = ''; });
     if (t.numbered) {
       const nums = items.map(v => (v.url.match(/vimeo\.com\/(?:[^?#]*?\/)?(\d{6,})/) || [])[1]);
@@ -367,7 +390,7 @@ function apply(eventPath) {
       html = insertIntoArray(html, t.node, items.map(fmt).join('\n'));
     }
     msgs.push(`Added ${items.length} video${items.length > 1 ? 's' : ''} to ${where}:`);
-    items.forEach(v => msgs.push(`- ${v.title}${v.note ? ' (' + v.note + ')' : ''}`));
+    items.forEach(v => msgs.push(`- ${v.title}${v.date ? ' · ' + v.date : ''}${v.note ? ' (' + v.note + ')' : ''}`));
   } else {
     throw new Error('This issue is not an Add video / Add event form.');
   }

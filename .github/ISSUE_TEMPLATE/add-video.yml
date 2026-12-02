@@ -30,7 +30,8 @@ body:
       label: Videos
       description: |
         One video per line: the title, then the Vimeo or YouTube link, then an optional note.
-        Leave the title off and it's numbered for you (Match 1, Match 2...).
+        Leave the title off and it uses the title box at the top (e.g. "Lee Summit West - Dec 1, 2026"),
+        or numbers them (Match 1, Match 2...) if that box still says "Add video".
       placeholder: |
         Match 1 https://vimeo.com/123456789
         Match 2 https://vimeo.com/123456790 Semis
