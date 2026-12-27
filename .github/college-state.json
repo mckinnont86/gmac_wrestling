@@ -1,19 +1,8 @@
 {
- "lastIssue": null,
+ "lastIssue": "2026-12-27",
  "seen": {},
- "pending": {
-  "oSf1EhkayoQ": {
-   "title": "Penn State's Josh Barr vs. West Virginia's Jake Stacey | 12/13/2026 | Big Ten Wrestling",
-   "channel": "Big Ten Wrestling",
-   "published": "2026-12-21T01:00:35+00:00",
-   "seconds": null,
-   "embeddable": true,
-   "w": [
-    "barr"
-   ],
-   "dual": false,
-   "starts": {}
-  },
+ "pending": {},
+ "proposed": {
   "cu9D5j5sfDI": {
    "title": "DUAL ON THE LINE | Brokton Borelli vs Jarrett Stoner",
    "channel": "FloWrestling",
@@ -66,17 +55,19 @@
    "dual": false,
    "starts": {}
   },
-  "FsJVJNDAqnQ": {
-   "title": "184lbs Aeoden Sinclair (Mizzou) vs Zach Ryder (Oklahoma State)",
-   "channel": "wrestleguy 77",
-   "published": "2026-11-09T11:30:27-08:00",
-   "seconds": 549,
+  "vPUuW1Q0kEc": {
+   "title": "#9 Ohio State vs #10 Missouri | 2026 Condensed Replay",
+   "channel": "FloWrestling",
+   "published": "2026-12-14T09:00:11-08:00",
+   "seconds": 830,
    "embeddable": true,
    "w": [
     "sinclair"
    ],
-   "dual": false,
-   "starts": {}
+   "dual": true,
+   "starts": {
+    "sinclair": 645
+   }
   },
   "jLW0GUKKkyY": {
    "title": "2026 U.S. Open | U20 | 86kg | 1st Place Match | Aeoden Sinclair vs Brock Mantanona",
@@ -100,6 +91,30 @@
     "sinclair"
    ],
    "dual": false,
+   "starts": {}
+  },
+  "FsJVJNDAqnQ": {
+   "title": "184lbs Aeoden Sinclair (Mizzou) vs Zach Ryder (Oklahoma State)",
+   "channel": "wrestleguy 77",
+   "published": "2026-11-09T11:30:27-08:00",
+   "seconds": 549,
+   "embeddable": true,
+   "w": [
+    "sinclair"
+   ],
+   "dual": false,
+   "starts": {}
+  },
+  "mVuEwbV8WFI": {
+   "title": "Iowa vs Pittsburgh | FULL DUALS | December 04 2026 | Men's College Wrestling 2026",
+   "channel": "Asad Motors",
+   "published": "2026-12-04T17:33:13-08:00",
+   "seconds": 6049,
+   "embeddable": true,
+   "w": [
+    "kueter"
+   ],
+   "dual": true,
    "starts": {}
   },
   "tZU-oEyUayw": {
@@ -126,28 +141,16 @@
    "dual": false,
    "starts": {}
   },
-  "mVuEwbV8WFI": {
-   "title": "Iowa vs Pittsburgh | FULL DUALS | December 04 2026 | Men's College Wrestling 2026",
-   "channel": "Asad Motors",
-   "published": "2026-12-04T17:33:13-08:00",
-   "seconds": 6049,
+  "wR27MljbFso": {
+   "title": "Stephen Little vs. Cash Cooley (197lbs) FULL MATCH | 2026-27 Big 12 Wrestling",
+   "channel": "Big 12 Conference",
+   "published": "2026-12-21T06:34:10-08:00",
+   "seconds": 549,
    "embeddable": true,
    "w": [
-    "kueter"
+    "little"
    ],
-   "dual": true,
-   "starts": {}
-  },
-  "hcy6PBU8SC8": {
-   "title": "Arizona State and Virginia Tech's wild National Duals Invitational semifinal!",
-   "channel": "FloWrestling",
-   "published": "2026-12-17T07:57:04-08:00",
-   "seconds": 5806,
-   "embeddable": true,
-   "w": [
-    "sasso"
-   ],
-   "dual": true,
+   "dual": false,
    "starts": {}
   },
   "wAhkbg_BIOI": {
@@ -163,37 +166,11 @@
    "dual": false,
    "starts": {}
   },
-  "wR27MljbFso": {
-   "title": "Stephen Little vs. Cash Cooley (197lbs) FULL MATCH | 2026-27 Big 12 Wrestling",
-   "channel": "Big 12 Conference",
-   "published": "2026-12-21T06:34:10-08:00",
-   "seconds": 549,
-   "embeddable": true,
-   "w": [
-    "little"
-   ],
-   "dual": false,
-   "starts": {}
-  },
-  "vPUuW1Q0kEc": {
-   "title": "#9 Ohio State vs #10 Missouri | 2026 Condensed Replay",
-   "channel": "FloWrestling",
-   "published": "2026-12-14T09:00:11-08:00",
-   "seconds": 830,
-   "embeddable": true,
-   "w": [
-    "sinclair"
-   ],
-   "dual": true,
-   "starts": {
-    "sinclair": 645
-   }
-  },
-  "zta6vhFj_f8": {
-   "title": "Josh Barr vs. Jersey Robb (197LBs) FULL MATCH | 2026-27 Big 12 Wrestling",
-   "channel": "Big 12 Conference",
-   "published": "2026-11-15T18:40:17-08:00",
-   "seconds": 485,
+  "oSf1EhkayoQ": {
+   "title": "Penn State's Josh Barr vs. West Virginia's Jake Stacey | 12/13/2026 | Big Ten Wrestling",
+   "channel": "Big Ten Wrestling",
+   "published": "2026-12-21T01:00:35+00:00",
+   "seconds": null,
    "embeddable": true,
    "w": [
     "barr"
@@ -213,23 +190,35 @@
    "dual": false,
    "starts": {}
   },
+  "zta6vhFj_f8": {
+   "title": "Josh Barr vs. Jersey Robb (197LBs) FULL MATCH | 2026-27 Big 12 Wrestling",
+   "channel": "Big 12 Conference",
+   "published": "2026-11-15T18:40:17-08:00",
+   "seconds": 485,
+   "embeddable": true,
+   "w": [
+    "barr"
+   ],
+   "dual": false,
+   "starts": {}
+  },
+  "hcy6PBU8SC8": {
+   "title": "Arizona State and Virginia Tech's wild National Duals Invitational semifinal!",
+   "channel": "FloWrestling",
+   "published": "2026-12-17T07:57:04-08:00",
+   "seconds": 5806,
+   "embeddable": true,
+   "w": [
+    "sasso"
+   ],
+   "dual": true,
+   "starts": {}
+  },
   "jpDyFcDkl9s": {
    "title": "INSANE MATCH - Joey Novak, Wyoming vs Sonny Sasso, Virginia Tech | National Duals Invitational",
    "channel": "FloWrestling",
    "published": "2026-12-12T11:28:11-08:00",
    "seconds": 533,
-   "embeddable": true,
-   "w": [
-    "sasso"
-   ],
-   "dual": false,
-   "starts": {}
-  },
-  "Q9MxFquInjg": {
-   "title": "197lbs Angelo Posada (Stanford) vs Sonny Sasso (Virginia Tech)",
-   "channel": "wrestleguy 77",
-   "published": "2026-10-22T07:00:33-07:00",
-   "seconds": 732,
    "embeddable": true,
    "w": [
     "sasso"
@@ -248,7 +237,18 @@
    ],
    "dual": false,
    "starts": {}
+  },
+  "Q9MxFquInjg": {
+   "title": "197lbs Angelo Posada (Stanford) vs Sonny Sasso (Virginia Tech)",
+   "channel": "wrestleguy 77",
+   "published": "2026-10-22T07:00:33-07:00",
+   "seconds": 732,
+   "embeddable": true,
+   "w": [
+    "sasso"
+   ],
+   "dual": false,
+   "starts": {}
   }
- },
- "proposed": {}
+ }
 }
