@@ -27,13 +27,13 @@ const RESULT_OUT = path.join(ROOT, '.college-result.md');
 // key: short id used in the issue. match: lower-case strings, ANY of which must be in
 // the video title. exclude: lower-case strings that mean it's a different person.
 export const WRESTLERS = [
-  { key: 'stoner',   name: 'Jarrett Stoner',  school: 'Mizzou',        weight: '285', match: ['jarrett stoner', 'stoner (miz', 'stoner, miz'], team: ['missouri', 'mizzou'] },
   { key: 'sinclair', name: 'Aeoden Sinclair', school: 'Mizzou',        weight: '184', match: ['aeoden sinclair', 'aoden sinclair', 'aeoden', 'sinclair (miz', 'sinclair, miz'], team: ['missouri', 'mizzou'] },
-  { key: 'kueter',   name: 'Ben Kueter',      school: 'Iowa',          weight: '285', match: ['kueter', 'keuter'], team: [/\biowa\b(?! state)/] },
-  { key: 'taylor',   name: 'Nathan Taylor',   school: 'Lehigh',        weight: '285', match: ['nathan taylor'], exclude: ['(penn)', 'penn)', ', penn', 'new jersey', 'connecticut', 'pewaukee', 'oconomowoc'], team: ['lehigh'] },
-  { key: 'little',   name: 'Stephen Little',  school: 'Little Rock',   weight: '197', match: ['stephen little', 'steven little'], team: ['little rock'] },
+  { key: 'stoner',   name: 'Jarrett Stoner',  school: 'Mizzou',        weight: '285', match: ['jarrett stoner', 'stoner (miz', 'stoner, miz'], team: ['missouri', 'mizzou'] },
   { key: 'barr',     name: 'Josh Barr',       school: 'Penn State',    weight: '197', match: ['josh barr', 'barr (psu', 'barr, penn', "barr (penn"], team: ['penn state'] },
+  { key: 'little',   name: 'Stephen Little',  school: 'Little Rock',   weight: '197', match: ['stephen little', 'steven little'], team: ['little rock'] },
   { key: 'sasso',    name: 'Sonny Sasso',     school: 'Virginia Tech', weight: '197', match: ['sonny sasso'], team: ['virginia tech'] },
+  { key: 'kueter',   name: 'Ben Kueter',      school: 'Iowa',          weight: '285', match: ['kueter', 'keuter'], team: [/\biowa\b(?! state)/] },
+  { key: 'taylor',   name: 'Nathan Taylor',   school: 'Lehigh',        weight: '285', match: ['nathan taylor'], exclude: ['(penn)', /\bpenn\b(?! state)/, 'new jersey', 'connecticut', 'pewaukee', 'oconomowoc'], team: ['lehigh'] },
 ];
 
 // Channels that post full college matches (RSS shows each channel's latest 15 uploads).
@@ -71,7 +71,7 @@ function isoDur(s) { // PT9M31S -> 571
 
 export function whoIsIn(title) {
   const t = ' ' + String(title).toLowerCase() + ' ';
-  return WRESTLERS.filter(w => w.match.some(m => t.includes(m)) && !(w.exclude || []).some(x => t.includes(x))).map(w => w.key);
+  return WRESTLERS.filter(w => w.match.some(m => t.includes(m)) && !(w.exclude || []).some(x => x instanceof RegExp ? x.test(t) : t.includes(x))).map(w => w.key);
 }
 // A full dual / team upload: long video, wrestling in the title, a team of ours named.
 const DUALISH = /\b(dual|duals|vs\.?|at)\b/i;
@@ -86,7 +86,7 @@ export function startFromDescription(desc, key) {
   const w = WRESTLERS.find(x => x.key === key); if (!w || !desc) return null;
   for (const line of String(desc).split(/\n/)) {
     const l = line.toLowerCase();
-    if (!w.match.some(m => l.includes(m)) || (w.exclude || []).some(x => l.includes(x))) continue;
+    if (!w.match.some(m => l.includes(m)) || (w.exclude || []).some(x => x instanceof RegExp ? x.test(l) : l.includes(x))) continue;
     const m = line.match(/(?:^|[^\d:])((?:\d{1,2}:)?\d{1,2}:\d{2})(?![\d:])/);
     if (m) return toSeconds(m[1]);
   }
