@@ -656,6 +656,7 @@
   <button onclick="showSection('freestyle', this)">Freestyle</button>
   <button onclick="showSection('greco', this)">Greco</button>
   <button onclick="showSection('camps', this)">Camps</button>
+  <button onclick="showSection('college', this)">College Film</button>
   <button onclick="showSection('instructional', this)">Instructional Videos</button>
 </nav>
 
@@ -768,6 +769,18 @@
     </div>
 
     <div data-film="greco"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       COLLEGE FILM (list lives in college.js)
+  ══════════════════════════════════════════ -->
+  <div id="college" class="section">
+    <div class="section-header">
+      <p class="section-label">Film Study</p>
+      <h2 class="section-title">College Film</h2>
+    </div>
+
+    <div data-film="college"></div>
   </div>
 
     <!-- ══════════════════════════════════════════
@@ -905,6 +918,7 @@
   //    Optional extras, inside the { }:
   //      note: 'Semis',          small grey line under the title
   //      date: 'Jan 7, 2026',    shown after the title (used for duals)
+  //      start: '1:52:10',       open a long video (a whole dual) at his match
   //    Apostrophe in a name? Use double quotes around it instead:
   //      { title: "Lee's Summit", url: 'https://vimeo.com/123456789' },
   //    (Straight quotes only. Curly quotes pasted from Notes, Word or a
@@ -1071,6 +1085,7 @@
 
 </script>
 
+<script src="college.js"></script>
 <script>
   // ── RENDERER: builds each tab from FILM (nothing to edit below) ──
   function el(tag, cls, text) {
@@ -1086,16 +1101,29 @@
   }
 
   // Link -> player URL. Unknown links return null and are skipped.
-  function embedFor(url) {
+  // start: optional '1:52:10' (or seconds) to open a long video (a full dual) at one match.
+  function startSeconds(start) {
+    if (start == null || start === '') return 0;
+    return String(start).split(':').reduce((n, x) => n * 60 + (parseInt(x, 10) || 0), 0);
+  }
+  function embedFor(url, start) {
+    const t = startSeconds(start);
     let m = String(url).match(/vimeo\.com\/(?:[^?#]*?\/)?(\d{6,})(?:\/([0-9a-f]{6,}))?(?=[/?#]|$)/);
     if (m) {
       const hash = m[2] || (String(url).match(/[?&]h=([0-9a-f]+)/) || [])[1];
       return 'https://player.vimeo.com/video/' + m[1] + '?' + (hash ? 'h=' + hash + '&' : '') +
-             'dnt=1&autoplay=1&playsinline=1&title=0&byline=0&portrait=0';
+             'dnt=1&autoplay=1&playsinline=1&title=0&byline=0&portrait=0' + (t ? '#t=' + t + 's' : '');
     }
     m = String(url).match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{11})/);
-    if (m) return 'https://www.youtube-nocookie.com/embed/' + m[1] + '?autoplay=1&playsinline=1&rel=0';
+    if (m) return 'https://www.youtube-nocookie.com/embed/' + m[1] + '?autoplay=1&playsinline=1&rel=0' + (t ? '&start=' + t : '');
     return null;
+  }
+  // Same video on YouTube/Vimeo itself (for videos whose owner blocks playing on other sites).
+  function watchUrlFor(url, start) {
+    const t = startSeconds(start);
+    const yt = String(url).match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{11})/);
+    if (yt) return 'https://www.youtube.com/watch?v=' + yt[1] + (t ? '&t=' + t + 's' : '');
+    return String(url) + (t ? '#t=' + t + 's' : '');
   }
 
   const seenVideoUrls = new Set();
@@ -1105,10 +1133,12 @@
       try {
         const label = where + ' > ' + ((v && v.title) || 'video');
         if (!checkKeys(v, 'video', sectionId, label)) return;
-        const embed = embedFor(v.url);
+        const embed = embedFor(v.url, v.start);
         if (!embed) { problem(sectionId, label + ': link not recognised, video skipped (' + (v.url || 'no url') + ').'); return; }
-        if (seenVideoUrls.has(v.url)) problem(sectionId, label + ': same link is used twice (' + v.url + ').');
-        seenVideoUrls.add(v.url);
+        // College Film may list one video under two wrestlers (they wrestled each other).
+        const dupKey = (sectionId === 'college' ? where.split(' > ').slice(0, 2).join(' > ') + ' ' : '') + v.url;
+        if (seenVideoUrls.has(dupKey)) problem(sectionId, label + ': same link is used twice (' + v.url + ').');
+        seenVideoUrls.add(dupKey);
         const title = (v.title || 'Video') + (v.date ? ' — ' + v.date : '');
         const item = el('button', 'video-list-item');
         item.type = 'button';
@@ -1117,11 +1147,13 @@
         play.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
         const info = el('span', 'video-list-info');
         info.append(el('span', 'video-list-title', title));
-        if (v.note) info.append(el('span', 'video-list-desc', v.note));
+        const desc = [v.note, v.start ? 'starts at ' + v.start : '', v.newtab ? 'opens on YouTube' : ''].filter(Boolean).join(' · ');
+        if (desc) info.append(el('span', 'video-list-desc', desc));
         const arrow = el('span', 'video-list-arrow', '›');
         arrow.setAttribute('aria-hidden', 'true');
         item.append(play, info, arrow);
-        item.addEventListener('click', () => openVideo(embed, title));
+        if (v.newtab) item.addEventListener('click', () => window.open(watchUrlFor(v.url, v.start), '_blank', 'noopener'));
+        else item.addEventListener('click', () => openVideo(embed, title));
         item.addEventListener('pointerenter', () => warmPlayer(embed), { once: true });
         item.addEventListener('touchstart', () => warmPlayer(embed), { once: true, passive: true });
         list.append(item);
@@ -1155,7 +1187,7 @@
 
   const KNOWN = {
     entry: ['title', 'date', 'meta', 'group', 'compact', 'flat', 'events', 'videos', 'photos', 'numbered'],
-    video: ['title', 'url', 'date', 'note'],
+    video: ['title', 'url', 'date', 'note', 'start', 'newtab'],
     photo: ['src', 'caption'],
   };
   function checkKeys(obj, kind, sectionId, where) {
@@ -1163,7 +1195,7 @@
     Object.keys(obj).forEach(k => {
       if (!KNOWN[kind].includes(k)) problem(sectionId, where + ': unknown field "' + k + '" (expected one of: ' + KNOWN[kind].join(', ') + ').');
     });
-    ['title', 'date', 'note', 'url', 'src', 'caption', 'meta'].forEach(k => {
+    ['title', 'date', 'note', 'url', 'src', 'caption', 'meta', 'start'].forEach(k => {
       if (k in obj && typeof obj[k] !== 'string') problem(sectionId, where + ': ' + k + ' should be in quotes, e.g. ' + k + ": '...'.");
     });
     return true;
@@ -1236,6 +1268,13 @@
       host.append(box);
     });
   } else {
+    // College Film tab: its list lives in college.js (filled by the weekly finder).
+    if (typeof window.COLLEGE_FILM !== 'undefined') {
+      if (Array.isArray(window.COLLEGE_FILM)) FILM.college = window.COLLEGE_FILM;
+      else problem('college', 'college.js should set window.COLLEGE_FILM = [ ... ].');
+    } else if (document.querySelector('[data-film="college"]')) {
+      problem('college', 'college.js did not load (typo in commas, quotes or brackets?).');
+    }
     Object.keys(FILM).forEach(sectionId => {
       const host = document.querySelector('[data-film="' + sectionId + '"]');
       if (!host) { problem(sectionId, 'there is no tab called "' + sectionId + '". The tab names are: ' + [...document.querySelectorAll('[data-film]')].map(h => h.dataset.film).join(', ') + '.'); return; }

@@ -1,0 +1,117 @@
+# College Film finder. Twice a day it looks for new college matches for the wrestlers
+# in scripts/college.mjs (YouTube search when the YT_API_KEY secret is set, plus the
+# feeds of channels that post full matches). Every Monday it opens an issue listing
+# them; tick the ones to add and close the issue, and they go on the College Film tab.
+name: College film
+
+on:
+  schedule:
+    - cron: '23 1,13 * * *'   # ~8 AM and ~8 PM Central (GitHub may run it late)
+  workflow_dispatch:
+    inputs:
+      issue_now:
+        description: 'Open the review issue now (do not wait for Monday)'
+        type: boolean
+        default: false
+  issues:
+    types: [closed]
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+
+concurrency:
+  group: college-film
+  cancel-in-progress: false
+
+jobs:
+  find:
+    if: github.event_name != 'issues'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+      YT_API_KEY: ${{ secrets.YT_API_KEY }}
+      FORCE_ISSUE: ${{ inputs.issue_now }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Look for new matches
+        run: node scripts/college.mjs find
+
+      - name: Weekly review issue
+        run: node scripts/college.mjs issue
+
+      - name: Open the issue
+        if: hashFiles('.college-issue.md') != ''
+        run: |
+          gh issue create --label college-review \
+            --title "College film: new matches to review ($(date -u +'%b %-d'))" \
+            --body-file .college-issue.md
+
+      # Saving the state also keeps this repo "active", so GitHub never pauses the schedule.
+      - name: Save finder state
+        run: |
+          if [ -n "$(git status --porcelain .github/college-state.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+            git add .github/college-state.json
+            git commit -m "College film finder: update state"
+            for i in 1 2 3; do git push && exit 0; git pull --rebase || exit 1; done
+            exit 1
+          fi
+
+  apply:
+    if: >-
+      github.event_name == 'issues' &&
+      contains(github.event.issue.labels.*.name, 'college-review') &&
+      github.event.sender.login == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Add the ticked matches
+        id: apply
+        run: |
+          set +e
+          node scripts/college.mjs apply "$GITHUB_EVENT_PATH"; rc=$?
+          [ $rc -eq 3 ] && echo "added=no" >> "$GITHUB_OUTPUT" && exit 0
+          [ $rc -eq 0 ] && echo "added=yes" >> "$GITHUB_OUTPUT"
+          exit $rc
+
+      - name: Check the list
+        run: node scripts/college.mjs check
+
+      - name: Commit and push
+        id: push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add college.js .github/college-state.json
+          git diff --cached --quiet && exit 0
+          git commit -m "College film #$ISSUE: $(head -1 .college-result.md | sed 's/^✅ //; s/[:.]$//' | cut -c1-90)"
+          for i in 1 2 3; do
+            git push && exit 0
+            git pull --rebase && node scripts/college.mjs check || exit 1
+          done
+          exit 1
+
+      - name: Publish the site
+        if: steps.apply.outputs.added == 'yes'
+        continue-on-error: true
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+
+      - name: Reply
+        if: always()
+        run: |
+          if [ "${{ steps.push.outcome }}" != "success" ]; then
+            [ -f .college-result.md ] || echo "❌ Something went wrong. Open the Actions tab for details." > .college-result.md
+            echo "" >> .college-result.md
+            echo "❌ The change could not be saved. Reopen this issue and close it again in a minute to retry." >> .college-result.md
+          fi
+          gh issue comment "$ISSUE" --body-file .college-result.md
