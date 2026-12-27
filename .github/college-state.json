@@ -1,254 +1,27 @@
 {
  "lastIssue": "2026-12-27",
- "seen": {},
+ "seen": {
+  "cu9D5j5sfDI": "added",
+  "TN1qspc8fs0": "added",
+  "ism6k0f_Ezo": "added",
+  "HGwvKb0CfLg": "added",
+  "vPUuW1Q0kEc": "added",
+  "jLW0GUKKkyY": "added",
+  "nbz1GPl9KC0": "added",
+  "FsJVJNDAqnQ": "added",
+  "mVuEwbV8WFI": "added",
+  "tZU-oEyUayw": "added",
+  "WqzQP8w9FPg": "added",
+  "wR27MljbFso": "added",
+  "wAhkbg_BIOI": "added",
+  "oSf1EhkayoQ": "added",
+  "lMDQZevosXM": "added",
+  "zta6vhFj_f8": "added",
+  "hcy6PBU8SC8": "added",
+  "jpDyFcDkl9s": "added",
+  "OQtuzvvHvv4": "added",
+  "Q9MxFquInjg": "added"
+ },
  "pending": {},
- "proposed": {
-  "cu9D5j5sfDI": {
-   "title": "DUAL ON THE LINE | Brokton Borelli vs Jarrett Stoner",
-   "channel": "FloWrestling",
-   "published": "2026-12-24T14:00:25+00:00",
-   "seconds": null,
-   "embeddable": true,
-   "w": [
-    "stoner"
-   ],
-   "dual": false,
-   "starts": {}
-  },
-  "TN1qspc8fs0": {
-   "title": "Jarrett Stoner vs. Kaden Darwin (285lbs) FULL MATCH | 2026-27 Big 12 Wrestling",
-   "channel": "Big 12 Conference",
-   "published": "2026-12-21T06:34:51-08:00",
-   "seconds": 576,
-   "embeddable": true,
-   "w": [
-    "stoner"
-   ],
-   "dual": false,
-   "starts": {}
-  },
-  "ism6k0f_Ezo": {
-   "title": "Iowa State vs Missouri | Condensed Replay",
-   "channel": "FloWrestling",
-   "published": "2026-12-13T08:00:12-08:00",
-   "seconds": 1033,
-   "embeddable": true,
-   "w": [
-    "stoner",
-    "sinclair"
-   ],
-   "dual": true,
-   "starts": {
-    "stoner": 942,
-    "sinclair": 782
-   }
-  },
-  "HGwvKb0CfLg": {
-   "title": "Aeoden Sinclair vs. Brock DelSignore (184lbs) FULL MATCH | 2026-27 Big 12 Wrestling",
-   "channel": "Big 12 Conference",
-   "published": "2026-12-21T06:33:30-08:00",
-   "seconds": 197,
-   "embeddable": true,
-   "w": [
-    "sinclair"
-   ],
-   "dual": false,
-   "starts": {}
-  },
-  "vPUuW1Q0kEc": {
-   "title": "#9 Ohio State vs #10 Missouri | 2026 Condensed Replay",
-   "channel": "FloWrestling",
-   "published": "2026-12-14T09:00:11-08:00",
-   "seconds": 830,
-   "embeddable": true,
-   "w": [
-    "sinclair"
-   ],
-   "dual": true,
-   "starts": {
-    "sinclair": 645
-   }
-  },
-  "jLW0GUKKkyY": {
-   "title": "2026 U.S. Open | U20 | 86kg | 1st Place Match | Aeoden Sinclair vs Brock Mantanona",
-   "channel": "USA Wrestling",
-   "published": "2026-12-02T10:00:01-08:00",
-   "seconds": 612,
-   "embeddable": true,
-   "w": [
-    "sinclair"
-   ],
-   "dual": false,
-   "starts": {}
-  },
-  "nbz1GPl9KC0": {
-   "title": "2026 U.S. Open | Seniors | 86kg | Semifinals | Kyle Dake vs Aeoden Sinclair",
-   "channel": "USA Wrestling",
-   "published": "2026-11-14T09:00:20-08:00",
-   "seconds": 522,
-   "embeddable": true,
-   "w": [
-    "sinclair"
-   ],
-   "dual": false,
-   "starts": {}
-  },
-  "FsJVJNDAqnQ": {
-   "title": "184lbs Aeoden Sinclair (Mizzou) vs Zach Ryder (Oklahoma State)",
-   "channel": "wrestleguy 77",
-   "published": "2026-11-09T11:30:27-08:00",
-   "seconds": 549,
-   "embeddable": true,
-   "w": [
-    "sinclair"
-   ],
-   "dual": false,
-   "starts": {}
-  },
-  "mVuEwbV8WFI": {
-   "title": "Iowa vs Pittsburgh | FULL DUALS | December 04 2026 | Men's College Wrestling 2026",
-   "channel": "Asad Motors",
-   "published": "2026-12-04T17:33:13-08:00",
-   "seconds": 6049,
-   "embeddable": true,
-   "w": [
-    "kueter"
-   ],
-   "dual": true,
-   "starts": {}
-  },
-  "tZU-oEyUayw": {
-   "title": "Iowa's Ben Kueter vs. Iowa State's Coby Merrill | Big Ten Wrestling",
-   "channel": "Big Ten Wrestling",
-   "published": "2026-11-22T14:10:58-08:00",
-   "seconds": 568,
-   "embeddable": true,
-   "w": [
-    "kueter"
-   ],
-   "dual": false,
-   "starts": {}
-  },
-  "WqzQP8w9FPg": {
-   "title": "Iowa's Ben Kueter vs. Bellarmine's Justin Hoffer | Big Ten Wrestling | 11/13/2026",
-   "channel": "Big Ten Wrestling",
-   "published": "2026-11-13T19:30:24-08:00",
-   "seconds": 56,
-   "embeddable": true,
-   "w": [
-    "kueter"
-   ],
-   "dual": false,
-   "starts": {}
-  },
-  "wR27MljbFso": {
-   "title": "Stephen Little vs. Cash Cooley (197lbs) FULL MATCH | 2026-27 Big 12 Wrestling",
-   "channel": "Big 12 Conference",
-   "published": "2026-12-21T06:34:10-08:00",
-   "seconds": 549,
-   "embeddable": true,
-   "w": [
-    "little"
-   ],
-   "dual": false,
-   "starts": {}
-  },
-  "wAhkbg_BIOI": {
-   "title": "#1 Josh Barr, Penn State vs #2 Stephen Little, Little Rock at the 2026v NWCA All-Star Classic",
-   "channel": "FloWrestling",
-   "published": "2026-11-30T05:47:39-08:00",
-   "seconds": 571,
-   "embeddable": true,
-   "w": [
-    "little",
-    "barr"
-   ],
-   "dual": false,
-   "starts": {}
-  },
-  "oSf1EhkayoQ": {
-   "title": "Penn State's Josh Barr vs. West Virginia's Jake Stacey | 12/13/2026 | Big Ten Wrestling",
-   "channel": "Big Ten Wrestling",
-   "published": "2026-12-21T01:00:35+00:00",
-   "seconds": null,
-   "embeddable": true,
-   "w": [
-    "barr"
-   ],
-   "dual": false,
-   "starts": {}
-  },
-  "lMDQZevosXM": {
-   "title": "Josh Barr(PSU) vs Jake Stacey(WVU) 12/13/26 (Jeff Byers Radio Call)",
-   "channel": "Sullivan Mason Random Vids",
-   "published": "2026-12-15T07:01:00-08:00",
-   "seconds": 192,
-   "embeddable": true,
-   "w": [
-    "barr"
-   ],
-   "dual": false,
-   "starts": {}
-  },
-  "zta6vhFj_f8": {
-   "title": "Josh Barr vs. Jersey Robb (197LBs) FULL MATCH | 2026-27 Big 12 Wrestling",
-   "channel": "Big 12 Conference",
-   "published": "2026-11-15T18:40:17-08:00",
-   "seconds": 485,
-   "embeddable": true,
-   "w": [
-    "barr"
-   ],
-   "dual": false,
-   "starts": {}
-  },
-  "hcy6PBU8SC8": {
-   "title": "Arizona State and Virginia Tech's wild National Duals Invitational semifinal!",
-   "channel": "FloWrestling",
-   "published": "2026-12-17T07:57:04-08:00",
-   "seconds": 5806,
-   "embeddable": true,
-   "w": [
-    "sasso"
-   ],
-   "dual": true,
-   "starts": {}
-  },
-  "jpDyFcDkl9s": {
-   "title": "INSANE MATCH - Joey Novak, Wyoming vs Sonny Sasso, Virginia Tech | National Duals Invitational",
-   "channel": "FloWrestling",
-   "published": "2026-12-12T11:28:11-08:00",
-   "seconds": 533,
-   "embeddable": true,
-   "w": [
-    "sasso"
-   ],
-   "dual": false,
-   "starts": {}
-  },
-  "OQtuzvvHvv4": {
-   "title": "Jude Correa Gets Revenge Over Sonny Sasso At Journeymen Collegiate Classic",
-   "channel": "FloWrestling",
-   "published": "2026-11-17T15:00:20-08:00",
-   "seconds": 567,
-   "embeddable": true,
-   "w": [
-    "sasso"
-   ],
-   "dual": false,
-   "starts": {}
-  },
-  "Q9MxFquInjg": {
-   "title": "197lbs Angelo Posada (Stanford) vs Sonny Sasso (Virginia Tech)",
-   "channel": "wrestleguy 77",
-   "published": "2026-10-22T07:00:33-07:00",
-   "seconds": 732,
-   "embeddable": true,
-   "w": [
-    "sasso"
-   ],
-   "dual": false,
-   "starts": {}
-  }
- }
+ "proposed": {}
 }
