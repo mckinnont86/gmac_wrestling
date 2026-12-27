@@ -38,5 +38,6 @@ window.COLLEGE_FILM = [
     {"title":"Iowa's Ben Kueter vs. Bellarmine's Justin Hoffer","url":"https://youtu.be/WqzQP8w9FPg","date":"Nov 14, 2026","note":"Big Ten Wrestling"}
   ]},
   {"title":"Nathan Taylor","meta":"Lehigh · 285","group":true,"videos":[
+    {"title":"#10 Connor Mirasola, Penn State vs #5 Nathan Taylor, Lehigh","url":"https://youtu.be/pLHkjwGOW8Q","date":"Dec 7, 2026","note":"FloWrestling"}
   ]}
 ];
