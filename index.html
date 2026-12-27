@@ -1085,7 +1085,9 @@
 
 </script>
 
-<script src="college.js"></script>
+<!-- College Film list: loaded fresh each time (a new ?v= every minute), so newly
+     approved matches show up without waiting for the browser's 10-minute cache. -->
+<script>document.write('<script src="college.js?v=' + Math.floor(Date.now() / 60000) + '"><\/script>');</script>
 <script>
   // ── RENDERER: builds each tab from FILM (nothing to edit below) ──
   function el(tag, cls, text) {
